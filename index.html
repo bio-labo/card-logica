@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.gstatic.com; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self' file:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CARD LOGICA｜カード・ロジカ</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="カード・ロジカ">
+  <meta name="theme-color" content="#090d1a">
+  <link id="dynamicFavicon" rel="icon" type="image/png" sizes="1024x1024" href="card-logica-icon-A-1024x1024.png">
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="card-logica-icon-A-1024x1024.png">
+  <link rel="apple-touch-icon-precomposed" href="card-logica-icon-A-1024x1024.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div id="app" class="app-root">
+    <div class="bg-ambient" aria-hidden="true"></div>
+
+    <!-- ==================== 1. タイトル画面 ==================== -->
+    <section id="screen-title" class="screen active">
+      <div class="title-wrap">
+        <div class="title-status-bar">
+          <div class="currency-pill coin-pill">🪙 <span id="title-coins">1500</span></div>
+          <div class="currency-pill col-pill">🃏 <span id="title-collection">0/116</span></div>
+          <button id="btn-sound-toggle" class="currency-pill sound-pill" type="button" title="効果音オン/オフ">🔊 音ON</button>
+        </div>
+
+        <div class="title-main-grid">
+          <header class="title-hero">
+            <div class="series-badge">BIO × BATTLE × HISTO // ALL-STAR TCG</div>
+            <div class="title-icon-frame">
+              <img id="title-app-icon" src="card-logica-icon-A-1024x1024.png" alt="カード・ロジカ アイコン" class="title-icon-img">
+            </div>
+            <h1 class="title-logo">
+              <span class="title-en">CARD LOGICA</span>
+              <span class="title-ja">カード・ロジカ</span>
+            </h1>
+            <p class="title-catch">バイオ20種 × バトル敵8種 × ヒスト24偉人が参戦！<br>ATP × シールド4枚 × リーダー覚醒バトル</p>
+          </header>
+
+          <nav class="title-menu-grid" aria-label="メインメニュー">
+            <button id="btn-go-stages" class="menu-btn menu-battle" type="button">
+              <span class="menu-emoji">⚔️</span>
+              <span class="menu-text">
+                <strong>バトル</strong>
+                <small>AI対戦＆オンライン</small>
+              </span>
+            </button>
+
+            <button id="btn-go-deck" class="menu-btn menu-deck" type="button">
+              <span class="menu-emoji">🃏</span>
+              <span class="menu-text">
+                <strong>デッキ編成</strong>
+                <small>30枚＆レア昇格</small>
+              </span>
+            </button>
+
+            <button id="btn-go-gacha" class="menu-btn menu-gacha" type="button">
+              <span class="menu-emoji">✨</span>
+              <span class="menu-text">
+                <strong>ガチャ</strong>
+                <small>N〜LR絵柄違い</small>
+              </span>
+            </button>
+
+            <button id="btn-go-rules" class="menu-btn menu-rules" type="button">
+              <span class="menu-emoji">📖</span>
+              <span class="menu-text">
+                <strong>ルール</strong>
+                <small>遊び方＆コンボ</small>
+              </span>
+            </button>
+
+            <button id="btn-go-friends" class="menu-btn menu-friends" type="button">
+              <span class="menu-emoji">👥</span>
+              <span class="menu-text">
+                <strong>フレンド</strong>
+                <small>コード登録・申請・フレンド対戦</small>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="title-footer">
+          <div class="title-footer-row">
+            <div class="deck-ready-banner" id="title-deck-summary">デッキ: 30/30枚 準備OK</div>
+            <button id="btn-open-transfer" class="btn-transfer-pill" type="button">🔑 引き継ぎコード</button>
+            <button id="btn-force-reload" class="btn-transfer-pill" type="button">🔄 最新に更新</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ステージ選択画面 ==================== -->
+    <section id="screen-stages" class="screen">
+      <header class="sub-header">
+        <button class="btn-back" data-nav="title" type="button">← タイトル</button>
+        <h2>⚔️ バトル選択（VS AI）</h2>
+        <div class="mini-coin">🪙 <span id="stages-coins">1500</span></div>
+      </header>
+      <div class="scroll-body">
+        <div class="info-banner" id="stages-deck-check"></div>
+        <div class="online-entry-wrap">
+          <button id="btn-open-online" class="stage-card online-entry-card" type="button">
+            <div class="stage-icon online-icon">🌐</div>
+            <div class="stage-info">
+              <div class="stage-top-row">
+                <span class="stage-rank rank-online">ONLINE VS</span>
+                <span class="stage-title">オンライン対戦（ランダム・ルーム対戦）</span>
+              </div>
+              <div class="stage-desc">ランダムマッチ・6桁ルームコードでリアルタイム対戦！自分の30枚デッキで真剣勝負！</div>
+              <div class="stage-reward">勝利報酬：🪙 450（敗北でも🪙 150）</div>
+            </div>
+          </button>
+        </div>
+        <div id="stage-list" class="stage-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 フレンド専用画面 ==================== -->
+    <section id="screen-friends" class="screen">
+      <header class="sub-header">
+        <button class="btn-back" data-nav="title" type="button">← タイトル</button>
+        <h2>👥 フレンド</h2>
+        <div class="mini-coin">🪙 <span id="friends-coins">1500</span></div>
+      </header>
+      <div class="scroll-body">
+        <div id="friends-screen-body" class="friends-screen-stack"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. バトル画面（スマホ1画面＆PC 2ペイン両対応） ==================== -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-workspace">
+        <!-- 左メイン盤面ペイン -->
+        <div class="battle-main-pane">
+          <!-- 上部：相手ステータスバー -->
+          <div class="battle-top-bar">
+            <div class="b-side-info">
+              <button id="btn-battle-menu" class="btn-tiny-exit" type="button" title="降参・戻る">✕</button>
+              <span class="b-opp-name" id="b-opp-name">AI</span>
+              <span class="b-pile-badge" id="b-opp-piles">山26 / 手4</span>
+            </div>
+            <div class="b-shields-row" id="b-opp-shields" aria-label="相手シールド"></div>
+          </div>
+
+          <!-- 盤面本体 -->
+          <div class="battle-board">
+            <div class="zone-enemy">
+              <div class="zone-row enemy-back-row">
+                <div class="leader-slot-wrap">
+                  <div class="slot-caption">相手リーダー</div>
+                  <div id="b-opp-leader" class="leader-slot"></div>
+                </div>
+                <div class="bench-wrap">
+                  <div class="slot-caption">相手ベンチ (3)</div>
+                  <div id="b-opp-bench" class="bench-row"></div>
+                </div>
+              </div>
+              <div class="front-row">
+                <div class="front-wrap">
+                  <div class="slot-caption">相手前衛</div>
+                  <div id="b-opp-front" class="front-slot"></div>
+                </div>
+                <div class="center-meta-col">
+                  <div id="b-turn-badge" class="turn-badge">TURN 1</div>
+                  <div id="b-field-box" class="field-box">🏟️ フィールドなし</div>
+                  <div id="b-combos-box" class="combos-box"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 中央バトルログ1行ティッカー -->
+            <div id="b-log-ticker" class="battle-log-ticker" aria-live="polite">バトル開始！</div>
+
+            <!-- 自分盤面 -->
+            <div class="zone-player">
+              <div class="front-row player-front-row">
+                <div class="front-wrap">
+                  <div class="slot-caption">自分前衛</div>
+                  <div id="b-my-front" class="front-slot"></div>
+                </div>
+                <div class="leader-slot-wrap my-leader-wrap">
+                  <div class="slot-caption">👑 リーダー専用枠</div>
+                  <div id="b-my-leader" class="leader-slot"></div>
+                </div>
+              </div>
+
+              <div class="bench-wrap player-bench-wrap">
+                <div class="slot-caption">自分ベンチ (3)</div>
+                <div id="b-my-bench" class="bench-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 下部：自分シールド・ATP・ターン終了・手札 -->
+          <div class="battle-bottom-dock">
+            <div class="dock-controls">
+              <div class="my-shields-wrap">
+                <span class="mini-label">🛡️</span>
+                <div id="b-my-shields" class="b-shields-row"></div>
+              </div>
+              <div class="dock-actions">
+                <button id="btn-atp-charge" class="btn-atp" type="button">⚡ ATP付与 (1)</button>
+                <button id="btn-end-turn" class="btn-end-turn" type="button">ターン終了 ▶</button>
+              </div>
+            </div>
+            <div class="hand-header-row">
+              <span id="b-my-piles" class="hand-piles">山札: 26 ｜ 手札: 4</span>
+              <span id="b-atp-hint" class="hand-hint">カードをタップして操作</span>
+            </div>
+            <div id="b-my-hand" class="hand-scroll"></div>
+          </div>
+        </div>
+
+        <!-- PC専用 右サイドパネル（常設インスペクタ・装着装備・コンボ詳細・ログ履歴） -->
+        <aside id="pc-battle-sidebar" class="pc-battle-sidebar" aria-label="カード詳細・操作パネル">
+          <div class="pc-panel-section pc-inspector-panel">
+            <div class="pc-panel-title">🔍 カード＆装備詳細・アクション</div>
+            <div id="pc-inspector-body" class="pc-inspector-body">
+              <div class="pc-inspector-empty">
+                盤面のユニット・手札・リーダー・フィールドをクリックすると、ここに詳細・<strong>装着中の装備</strong>・行動ボタンが表示されます。
+              </div>
+            </div>
+          </div>
+          <div class="pc-panel-section pc-combo-panel">
+            <div class="pc-panel-title">🌈 発動中の系統セットコンボ</div>
+            <div id="pc-combos-detail" class="pc-combos-detail">なし</div>
+          </div>
+          <div class="pc-panel-section pc-log-panel">
+            <div class="pc-panel-title">📜 バトルログ履歴</div>
+            <div id="pc-log-history" class="pc-log-history"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 4. カード一覧＆デッキ編成画面 ==================== -->
+    <section id="screen-deck" class="screen">
+      <header class="sub-header">
+        <button class="btn-back" data-nav="title" type="button">← タイトル</button>
+        <h2 id="deck-screen-title">🃏 カード一覧</h2>
+        <button id="btn-toggle-deck-edit" class="btn-deck-mode-toggle" type="button">✏️ デッキ編成</button>
+      </header>
+
+      <div class="deck-top-panel">
+        <div id="deck-edit-controls" class="deck-edit-controls hidden">
+          <div class="deck-slot-tabs" id="deck-slot-tabs"></div>
+          <div class="deck-leader-bar">
+            <div id="deck-current-leader" class="deck-leader-chip">👑 リーダー未選択</div>
+            <button id="btn-rename-deck" class="btn-chip" type="button" title="デッキ名を変更">✏️ 名前</button>
+            <div class="deck-count-pill" id="deck-count-pill">30 / 30枚</div>
+          </div>
+          <div class="deck-quick-actions">
+            <button id="btn-auto-allstar" class="btn-chip" type="button">🌈 自動:ハイブリッド</button>
+            <button id="btn-auto-immune" class="btn-chip" type="button">🛡️ 自動:免疫細胞</button>
+            <button id="btn-auto-proto" class="btn-chip" type="button">🦠 自動:原生・極限</button>
+            <button id="btn-auto-enemy" class="btn-chip" type="button">👾 自動:病原体軍団</button>
+            <button id="btn-auto-hist" class="btn-chip" type="button">📜 自動:ヒスト偉人</button>
+            <button id="btn-deck-clear" class="btn-chip btn-danger-soft" type="button">🗑️ 空にする</button>
+          </div>
+        </div>
+        <div class="deck-filters">
+          <select id="filter-type" class="filter-select" aria-label="種類フィルター">
+            <option value="all">全種別</option>
+            <option value="unit">⚔️ ユニット</option>
+            <option value="evo">⚡ 進化</option>
+            <option value="spell">🪄 スペル</option>
+            <option value="equip">🔧 装備</option>
+            <option value="field">🏟️ フィールド</option>
+            <option value="leader">👑 リーダー</option>
+          </select>
+          <select id="filter-series" class="filter-select" aria-label="系統フィルター">
+            <option value="all">全系統</option>
+            <option value="immune">🛡️ 免疫細胞</option>
+            <option value="proto">🦠 原生・極限生物</option>
+            <option value="microbe">⚡ 細菌・神経</option>
+            <option value="enemy">👾 病原体・敵軍</option>
+            <option value="hist">📜 ヒスト・偉人</option>
+            <option value="support">✨ サポート・他作品</option>
+          </select>
+          <label class="toggle-owned">
+            <input type="checkbox" id="filter-owned-only" checked>
+            <span>所持のみ</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="scroll-body deck-scroll">
+        <div id="deck-card-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ガチャ画面 ==================== -->
+    <section id="screen-gacha" class="screen">
+      <header class="sub-header">
+        <button class="btn-back" data-nav="title" type="button">← タイトル</button>
+        <h2>✨ オールスターガチャ</h2>
+        <div class="mini-coin">🪙 <span id="gacha-coins">1500</span></div>
+      </header>
+
+      <div class="scroll-body gacha-body">
+        <div class="gacha-banner-card">
+          <div class="gacha-badge">ALL 116 CARDS × 5 RARITIES</div>
+          <h3>バイオ×バトル×ヒスト パック</h3>
+          <p>バイオ20種（＋進化20）＆バトル敵8種（＋進化4）＆ヒスト24偉人（＋進化5）＆サポート全116種！<br>同じキャラでもN〜LRの5段階でオーラ・魔法陣・翼・虹色フレームが進化！</p>
+          <div class="gacha-rates">
+            <span class="rate-tag r-LR">LR 0.2%</span>
+            <span class="rate-tag r-UR">UR 0.5%</span>
+            <span class="rate-tag r-SR">SR 9.3%</span>
+            <span class="rate-tag r-R">R 25%</span>
+            <span class="rate-tag r-N">N 65%</span>
+          </div>
+          <div class="pity-bars-wrap">
+            <div class="pity-bar-item">
+              <div class="pity-bar-head">
+                <span>🌟 UR以上 天井</span>
+                <span id="pity-ur-text">0 / 100（あと100回）</span>
+              </div>
+              <div class="pity-bar-track"><div id="pity-ur-fill" class="pity-bar-fill ur-fill" style="width:0%"></div></div>
+            </div>
+            <div class="pity-bar-item">
+              <div class="pity-bar-head">
+                <span>🌈 LR 天井</span>
+                <span id="pity-lr-text">0 / 300（あと300回）</span>
+              </div>
+              <div class="pity-bar-track"><div id="pity-lr-fill" class="pity-bar-fill lr-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gacha-btn-row">
+          <button id="btn-pull-1" class="btn-gacha btn-gacha-1" type="button">
+            <strong>1回引く</strong>
+            <span>🪙 150</span>
+          </button>
+          <button id="btn-pull-10" class="btn-gacha btn-gacha-10" type="button">
+            <strong>10連ガチャ（SR以上1枚確定!）</strong>
+            <span>🪙 1,200</span>
+          </button>
+        </div>
+
+        <div id="gacha-results-wrap" class="gacha-results-wrap hidden">
+          <h4 class="gacha-results-title" id="gacha-results-title">開封結果</h4>
+          <div id="gacha-results-grid" class="card-grid gacha-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ルール画面 ==================== -->
+    <section id="screen-rules" class="screen">
+      <header class="sub-header">
+        <button class="btn-back" data-nav="title" type="button">← タイトル</button>
+        <h2>📖 ルール＆系統コンボ</h2>
+        <div class="mini-coin">CARD LOGICA</div>
+      </header>
+
+      <div class="scroll-body rules-body">
+        <article class="rule-card">
+          <h3>🏆 勝利条件（シールド4枚＋トドメの一撃）</h3>
+          <ul>
+            <li>お互いに <strong>🛡️ シールド4枚</strong> を持ってスタート！</li>
+            <li>攻撃時に <strong>「相手の前衛を攻撃」</strong> か <strong>「シールドを1枚壊す」</strong> を自由に選べます。</li>
+            <li>ただし相手の前衛が <strong>「🛡️ ブロック」</strong> 持ちの場合、前衛を倒すか交代させるまでシールドは狙えません（※ブロック無視技を除く）。</li>
+            <li>壊れたシールドは持ち主の手札に加わります。もし <strong>「⚡ カウンター」</strong> 付きスペルなら、その場でタダで発動！</li>
+            <li>相手のシールドを4枚すべて壊したあと、<strong>もう1回シールド側へダイレクトアタック</strong>を決めたら勝利！</li>
+          </ul>
+        </article>
+
+        <article class="rule-card">
+          <h3>⚡ ATP付与・進化・装備・交代（逃げる）</h3>
+          <ul>
+            <li><strong>参戦ユニット</strong>：盤面で戦うのは<strong>バイオ全20種族（＋進化20）・バトル敵8種（＋進化4）・ヒスト全24偉人（＋進化5）</strong>！</li>
+            <li><strong>ATP付与</strong>：1ターンに1回、自分の場のユニット1体に <strong>⚡ATPを1個</strong> 付けられます（共通1種類）。</li>
+            <li><strong>進化</strong>：出した次のターン以降、対応する進化カードを重ねて大幅パワーアップ！ATP・装備・ダメージを引き継ぎます。</li>
+            <li><strong>装備の確認</strong>：ユニットをタップ（PCではクリック）すると、<strong>装着中の装備の絵柄・名前・効果</strong>をいつでも確認できます！</li>
+            <li><strong>逃げる（交代）</strong>：前衛がピンチの時は、<strong>ATPを1個消費</strong>してベンチのユニットと交代できます。</li>
+          </ul>
+        </article>
+
+        <article class="rule-card">
+          <h3>👑 リーダー専用枠 ＆ 🧠 クイズスキル</h3>
+          <ul>
+            <li>リーダーは最初から専用枠にセットされます。</li>
+            <li>キャラ固有の発動条件を満たすと光って発動可能！スキルにより<strong>「発動後消える型」</strong>と<strong>「場に残る永続型」</strong>があります。</li>
+            <li>一部キャラやスペルの <strong>🧠 クイズスキル</strong> を使うと4択クイズが出題され、正解すると強力なバフ・デバフが発動します！</li>
+          </ul>
+        </article>
+
+        <article class="rule-card">
+          <h3>🌈 系統セットコンボ ＆ 4すくみ弱点</h3>
+          <p>場に同じ系統のユニットが2体・3体揃うと自動発動！さらに3系統以上混ぜると<strong>「🌈ハイブリッド・リンク（全員攻撃+10＆最大HP+10）」</strong>が発動します。</p>
+          <div id="rules-combo-list" class="rules-combo-list"></div>
+          <p style="margin-top:8px;">弱点相性（+20ダメージ）：🛡️免疫細胞 → 👾病原体 → ⚡細菌・神経 → 🦠原生・極限 → 📜ヒスト・偉人 → 🛡️免疫細胞</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== モーダル：カード詳細＆アクション（スマホ＆デッキ共通） ==================== -->
+    <div id="modal-card" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet">
+        <button id="modal-card-close" class="modal-close-btn" type="button" aria-label="閉じる">✕</button>
+        <div id="modal-card-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================== モーダル：クイズチャレンジ ==================== -->
+    <div id="modal-quiz" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet quiz-sheet">
+        <div class="quiz-header">
+          <span class="quiz-badge" id="quiz-cat">🧠 クイズスキル発動！</span>
+          <span class="quiz-bonus-info" id="quiz-bonus-info">正解で効果発動！</span>
+        </div>
+        <h3 id="quiz-question" class="quiz-question"></h3>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+      </div>
+    </div>
+
+    <!-- ==================== モーダル：次の前衛を選択 ==================== -->
+    <div id="modal-pick-front" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet pick-front-sheet">
+        <div class="pick-front-header">
+          <span class="quiz-badge">⚔️ 前衛が倒された！</span>
+          <h3 class="pick-front-title">次に前衛へ出すキャラを選んでください</h3>
+        </div>
+        <div id="pick-front-list" class="pick-front-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== モーダル：バトルリザルト ==================== -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet result-sheet">
+        <div id="result-banner" class="result-banner">VICTORY!</div>
+        <p id="result-reason" class="result-reason"></p>
+        <div id="result-rewards" class="result-rewards"></div>
+        <div class="result-actions">
+          <button id="btn-result-retry" class="btn-primary" type="button">🔁 もう一度戦う</button>
+          <button id="btn-result-stages" class="btn-secondary" type="button">⚔️ ステージ選択へ</button>
+          <button id="btn-result-title" class="btn-secondary" type="button">🏠 タイトルへ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- フレンド対戦招待バナー -->
+    <div id="invite-banner" class="invite-banner hidden" role="alert">
+      <div class="invite-banner-text" id="invite-banner-text"></div>
+      <div class="invite-banner-actions">
+        <button id="btn-invite-accept" class="btn-primary btn-xs" type="button">⚔️ 受けて立つ</button>
+        <button id="btn-invite-decline" class="btn-secondary btn-xs" type="button">辞退</button>
+      </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="cards.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
