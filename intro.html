@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>カード・ロジカ (CARD LOGICA) 公式ポータル ｜ ロジカ・オールスターTCG</title>
+<meta name="description" content="バイオ20種×バトル敵8種×ヒスト24偉人など全116種が参戦するオールスター戦略カードゲーム！ATP×シールド4枚×リーダー覚醒バトル、N〜LR絵柄違いガチャ（天井あり）、ランダムマッチ＆6桁ルーム＆フレンド対戦完備。完全無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カード・ロジカ (CARD LOGICA) 公式紹介サイト">
+<meta property="og:description" content="バイオ×バトル×ヒストが夢の共演！全116種カード×5すくみ弱点×リアルタイムオンライン対戦が楽しめる完全無料TCG。">
+<meta name="theme-color" content="#090d1a">
+<link rel="icon" type="image/png" href="card-logica-icon-A-1024x1024.png">
+<link rel="apple-touch-icon" href="card-logica-icon-A-1024x1024.png">
+<style>
+  :root {
+    --bg-dark: #090d1a;
+    --bg-card: rgba(20, 28, 52, 0.88);
+    --border-color: rgba(59, 130, 246, 0.34);
+    --blue: #3b82f6;
+    --cyan: #38bdf8;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --gold: #fbbf24;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(59, 130, 246, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 82% 45%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.14) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌟 ナビバー */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(9, 13, 26, 0.9);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+
+  .btn-back-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-back-portal:hover { background: rgba(59, 130, 246, 0.28); color: #fff; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.48);
+    object-fit: cover;
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f8fafc 0%, #60a5fa 55%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .btn-nav-play {
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    color: #fff !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    text-decoration: none;
+  }
+
+  .mobile-quick-nav {
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 20px 10px;
+    border-top: 1px solid rgba(59, 130, 246, 0.16);
+    scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0;
+    background: rgba(20, 28, 52, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* 🚀 ヒーロー */
+  .hero { padding: 56px 0 64px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    color: #93c5fd;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 .hl {
+    background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 28, 52, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 14px 22px;
+    border-radius: 14px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: rgba(20, 28, 52, 0.82);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .stat-item strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+  .stat-item span { font-size: 0.72rem; color: var(--text-secondary); font-weight: 700; }
+
+  .hero-visual-card {
+    background: linear-gradient(145deg, rgba(28, 38, 70, 0.94), rgba(9, 13, 26, 0.96));
+    border: 1px solid rgba(96, 165, 250, 0.38);
+    border-radius: 26px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  }
+
+  .hero-icon-big {
+    width: 148px;
+    height: 148px;
+    border-radius: 34px;
+    box-shadow: 0 14px 36px rgba(59, 130, 246, 0.4);
+    margin: 0 auto 18px;
+    display: block;
+  }
+
+  .hero-mini-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mini-pill {
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    color: #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* 共通セクション */
+  .section-wrap { padding: 54px 0; }
+  .section-head { text-align: center; margin-bottom: 34px; }
+  .section-badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #93c5fd;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .section-desc { color: var(--text-secondary); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
+
+  /* 🃏 参戦オールスター */
+  .factions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 18px;
+  }
+  .faction-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .faction-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .count-pill {
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .faction-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+  /* ⚔️ バトルシステム */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .feat-card h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; color: #93c5fd; }
+  .feat-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+  /* ❓ FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 20px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* 🏁 下部CTA */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.26), rgba(147, 51, 234, 0.26));
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    border-radius: 26px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .cta-box h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 10px; }
+  .cta-box p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px; }
+
+  .footer {
+    border-top: 1px solid var(--border-color);
+    padding: 28px 0 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 10px 0; }
+  .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" onclick="openLogicaPortal(); return false;" class="btn-back-portal">🏠 ポータルへ</a>
+      <a href="#" class="brand">
+        <img id="navCardIcon" class="brand-icon" src="card-logica-icon-A-1024x1024.png" onerror="this.onerror=null;this.src=createCardIconDataUrl();" alt="カード・ロジカ">
+        <span class="brand-text">CARD LOGICA <span class="brand-badge">Ver 1.0</span></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#allstar">オールスター参戦</a></li>
+      <li><a href="#battle">戦略バトル＆通信</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html" class="btn-nav-play">🃏 今すぐデュエル</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#allstar">🌟 全116種参戦</a>
+    <a href="#battle">⚔️ バトル＆対戦</a>
+    <a href="#faq">❓ FAQ</a>
+    <a href="index.html">🃏 プレイする</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 🚀 ヒーロー -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">🃏 BIO × BATTLE × HISTO // ロジカ・オールスターTCG</div>
+        <h1>シリーズの英雄たちが、<br><span class="hl">1つの盤面で激突！</span></h1>
+        <p class="hero-desc">
+          『バイオ・ロジカ』20種族 ×『バトル・ロジカ』敵8種 ×『ヒスト・ロジカ』全24偉人など<strong>全116種</strong>のカードが参戦！
+          ATP×シールド4枚×リーダー覚醒×5すくみ弱点の戦略バトルに加え、N〜LR絵柄違いガチャ（天井あり）やオンライン対戦も完全無料で楽しめます。
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-primary">🃏 カード・ロジカを起動する ➔</a>
+          <a href="#allstar" class="btn-secondary">🌟 参戦カードを見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>116種</strong><span>オールスター収録</span></div>
+          <div class="stat-item"><strong>30枚×5</strong><span>デッキ5枠保存</span></div>
+          <div class="stat-item"><strong>N〜LR</strong><span>天井付きガチャ</span></div>
+          <div class="stat-item"><strong>3方式</strong><span>ランダム/部屋/フレ</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <img id="heroCardIcon" class="hero-icon-big" src="card-logica-icon-A-1024x1024.png" onerror="this.onerror=null;this.src=createCardIconDataUrl();" alt="カード・ロジカ アイコン">
+        <h2 style="font-size:1.3rem; font-weight:900; color:#bfdbfe;">CARD LOGICA</h2>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:6px;">
+          お馴染みの細胞・微生物・歴史の偉人たちで<br>自分だけの30枚デッキを組んで勝利をつかめ！
+        </p>
+        <div class="hero-mini-pills">
+          <span class="mini-pill">🆓 完全無料</span>
+          <span class="mini-pill">⚡ 天井付きガチャ</span>
+          <span class="mini-pill">🌐 ランダム対戦</span>
+          <span class="mini-pill">👥 フレンド招待</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌟 オールスター参戦 -->
+  <section id="allstar" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">ALL-STAR LINEUP</span>
+      <h2 class="section-title">ロジカ・シリーズ横断！全116種カード参戦</h2>
+      <p class="section-desc">5系統の連帯コンボと5すくみ弱点（🛡️→👾→⚡→🦠→📜→🛡️）で奥深い駆け引きが展開！</p>
+    </div>
+
+    <div class="factions-grid">
+      <div class="faction-card">
+        <h3><span>🧬 バイオ ＆ ⚔️ バトル勢</span><span class="count-pill">細胞・敵ユニット</span></h3>
+        <p>『バイオ・ロジカ』20種族と『バトル・ロジカ』の敵8種（細菌・ウイルス・真菌など）が戦場ユニット・進化カードとして登場！</p>
+      </div>
+      <div class="faction-card">
+        <h3><span>📜 ヒスト・ロジカ全24偉人</span><span class="count-pill">進化5種＋24偉人</span></h3>
+        <p>日本史・世界史・国語・漢字の全24偉人が描き下ろし肖像イラストそのままに参戦！『第六天魔王 信長』などの進化＆系統コンボも発動。</p>
+      </div>
+      <div class="faction-card">
+        <h3><span>✨ 絵柄違いガチャ ＆ 天井</span><span class="count-pill">N / R / SR / UR / LR</span></h3>
+        <p>レアリティごとに枠・光沢が変わるコレクション仕様！100回でUR以上確定・300回でLR確定のプログレスバー付きで無課金でも安心。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚔️ 戦略バトル＆通信対戦 -->
+  <section id="battle" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">BATTLE &amp; ONLINE</span>
+      <h2 class="section-title">爽快演出 × 3つのオンライン対戦</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><h4>⚡ ATP×シールド4枚×覚醒</h4><p>毎ターンのATP配分で召喚・進化・スペル・装備・フィールドを展開！4枚のシールドを割り切り相手リーダーを撃破しよう。</p></div>
+      <div class="feat-card"><h4>💥 踏み込み＆シェイク演出</h4><p>攻撃時の踏み込み・被弾シェイク・弱点黄金ダメージポップアップ・効果音（SE）で手触り抜群のデュエルを体験！</p></div>
+      <div class="feat-card"><h4>🌐 ランダム ＆ 🔑 6桁ルーム</h4><p>全国のプレイヤーと即マッチングできるランダムマッチと、6桁の合言葉で友達と戦えるルーム対戦を搭載。</p></div>
+      <div class="feat-card"><h4>👥 フレンド招待 ＆ 🔑 引継ぎ</h4><p>8桁フレンドコードで申請・承認しワンタップ対戦招待！`CL2:` 引き継ぎコード＆全5枠デッキ保存も完備。</p></div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. ガチャやカード強化に課金は必要ですか？</span><span>＋</span></div>
+        <div class="faq-a">A. 一切不要です！バトル勝利やプレイで貯まるコインだけでガチャを回せ、100回UR以上・300回LR確定の天井もあります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. 1人でも遊べますか？</span><span>＋</span></div>
+        <div class="faq-a">A. はい！各系統の強力なAIステージと1人でじっくり対戦してコインやデッキ編成を磨けます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏁 CTA -->
+  <section class="container section-wrap">
+    <div class="cta-box">
+      <h2>最強の30枚デッキで、いざデュエル！</h2>
+      <p>完全無料・登録不要・インストール不要。ブラウザから今すぐ『カード・ロジカ』を開けます。</p>
+      <a href="index.html" class="btn-primary">🃏 カード・ロジカをプレイする ➔</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="font-weight:900; color:#f8fafc;">CARD LOGICA ｜ カード・ロジカ</div>
+    <div class="footer-links">
+      <a href="#" onclick="openLogicaPortal(); return false;">🏠 ロジカ・ポータルへ戻る</a>
+      <a href="#allstar">オールスター参戦</a>
+      <a href="#battle">戦略バトル＆通信</a>
+      <a href="index.html">ゲームを起動</a>
+    </div>
+    <div>&copy; 2026 LOGICA Project. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* 🃏 カード・ロジカ 公式アイコン生成（icon.html 案Aフォールバック） */
+function createCardIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(R, 0); ctx.lineTo(W - R, 0); ctx.quadraticCurveTo(W, 0, W, R);
+  ctx.lineTo(W, H - R); ctx.quadraticCurveTo(W, H, W - R, H);
+  ctx.lineTo(R, H); ctx.quadraticCurveTo(0, H, 0, H - R);
+  ctx.lineTo(0, R); ctx.quadraticCurveTo(0, 0, R, 0);
+  ctx.closePath(); ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#2563eb'); bgGrad.addColorStop(0.5, '#4f46e5'); bgGrad.addColorStop(1.0, '#7c3aed');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  function drawCard(cx, cy, rot, w, h, borderCol) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(rot * Math.PI / 180);
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 34);
+    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.strokeStyle = borderCol; ctx.lineWidth = 14; ctx.stroke();
+    ctx.restore();
+  }
+  drawCard(330, 540, -18, 300, 440, '#38bdf8');
+  drawCard(694, 540, 18, 300, 440, '#ec4899');
+  drawCard(512, 495, 0, 350, 500, '#fbbf24');
+
+  // 中央アート枠＆星
+  const artGrad = ctx.createLinearGradient(372, 285, 652, 515);
+  artGrad.addColorStop(0.0, '#38bdf8'); artGrad.addColorStop(1.0, '#ec4899');
+  ctx.beginPath(); ctx.roundRect(372, 285, 280, 220, 24);
+  ctx.fillStyle = artGrad; ctx.fill();
+
+  let rot = Math.PI / 2 * 3, step = Math.PI / 5;
+  ctx.beginPath(); ctx.moveTo(512, 325);
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(512 + Math.cos(rot) * 70, 395 + Math.sin(rot) * 70); rot += step;
+    ctx.lineTo(512 + Math.cos(rot) * 32, 395 + Math.sin(rot) * 32); rot += step;
+  }
+  ctx.closePath(); ctx.fillStyle = '#fef08a'; ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+function openLogicaPortal() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  window.location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+</script>
+</body>
+</html>
