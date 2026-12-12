@@ -924,10 +924,13 @@
         isNewCard = true;
       } else {
         const e = saveData.owned[card.id];
+        const prevMaxRank = e.unlockedRanks.length ? Math.max(...e.unlockedRanks) : -1;
         if (!e.unlockedRanks.includes(rankIdx)) {
           e.unlockedRanks.push(rankIdx);
           e.unlockedRanks.sort((a, b) => a - b);
-          isNewRarity = true;
+          if (rankIdx > prevMaxRank) {
+            isNewRarity = true;
+          }
           if (rankIdx > e.selectedRank) e.selectedRank = rankIdx;
         }
         if (e.count < MAX_COPIES && card.type !== 'leader') {
